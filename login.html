@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ログイン | RK勤怠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="login-wrap">
+  <div class="card login-card">
+    <div class="login-brand">
+      <span class="brand-mark">RK</span>
+      <h1>RK勤怠 モック</h1>
+      <p>ログインする従業員を選択してください</p>
+    </div>
+
+    <form id="login-form">
+      <div id="employee-list"></div>
+      <button type="submit" class="btn" style="width:100%; margin-top: 12px;">ログイン</button>
+    </form>
+
+    <p class="mock-note">
+      これはモックです。パスワードは不要で、選択した従業員としてダッシュボードにログインします。
+      「田中 健」は管理者権限で承認画面を確認できます。
+    </p>
+  </div>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script>
+  const employees = RK.getEmployees();
+  const list = document.getElementById("employee-list");
+  list.innerHTML = employees.map((emp, i) => `
+    <label class="employee-option">
+      <input type="radio" name="employee" value="${emp.id}" ${i === 0 ? "checked" : ""}>
+      <span>
+        <div class="name">${emp.name}</div>
+        <div class="dept">${emp.dept}</div>
+      </span>
+      ${emp.role === "admin" ? '<span class="role-tag">管理者</span>' : ""}
+    </label>
+  `).join("");
+
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const empId = new FormData(e.target).get("employee");
+    const emp = employees.find((x) => x.id === empId);
+    if (!emp) return;
+    RK.setSession({ employeeId: emp.id, name: emp.name, dept: emp.dept, role: emp.role });
+    window.location.href = "index.html";
+  });
+</script>
+</body>
+</html>

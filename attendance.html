@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>勤怠一覧 | RK勤怠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar" id="app-header"></header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>勤怠一覧</h1>
+      <p>月ごとの出退勤記録を確認できます。</p>
+    </div>
+
+    <div class="stack">
+      <div class="grid grid-4">
+        <div class="card stat-card">
+          <span class="label">出勤日数</span>
+          <span class="value" id="stat-workdays">0<span>日</span></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">総労働時間</span>
+          <span class="value" id="stat-total-hours">0:00<span>h</span></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">残業時間</span>
+          <span class="value" id="stat-overtime">0:00<span>h</span></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">休暇取得</span>
+          <span class="value" id="stat-leave">0<span>日</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <div class="month-switch">
+            <button id="prev-month">&#8592;</button>
+            <span id="month-label">-</span>
+            <button id="next-month">&#8594;</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>日付</th><th>曜日</th><th>出勤</th><th>退勤</th><th>休憩</th><th>実働</th><th>状態</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/attendance.js"></script>
+</body>
+</html>

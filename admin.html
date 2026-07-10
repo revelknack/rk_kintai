@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>管理者 | RK勤怠</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar" id="app-header"></header>
+
+  <main class="page">
+    <div class="page-head">
+      <h1>管理者画面</h1>
+      <p>全社員の勤怠状況の確認と申請の承認を行います。</p>
+    </div>
+
+    <div class="stack">
+      <div class="grid grid-3">
+        <div class="card stat-card">
+          <span class="label">承認待ち件数</span>
+          <span class="value" id="stat-pending">0<span>件</span></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">在籍社員数</span>
+          <span class="value" id="stat-headcount">0<span>人</span></span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">本日の欠勤</span>
+          <span class="value" id="stat-absent-today">0<span>人</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2>承認待ちの申請</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>氏名</th><th>種別</th><th>対象日</th><th>理由</th><th>状態</th><th>操作</th></tr>
+            </thead>
+            <tbody id="pending-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><h2>社員別 勤怠サマリー（今月）</h2></div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>氏名</th><th>部署</th><th>本日の状態</th><th>総労働時間</th><th>残業時間</th></tr>
+            </thead>
+            <tbody id="summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>
